@@ -1,0 +1,277 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    --primary: #6c63ff;
+    --secondary: #5148d8;
+    --background: #f8e3f1;
+    --white: #ffffff;
+    --text: #333333;
+    --muted: #dddddd;
+    --border: #dddddd;
+    --radius: 10px;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+header {
+    background-color: var(--background);
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 2px solid var(--border);
+}
+
+header h1 {
+    color: var(--primary);
+    margin: 0;
+}
+
+header p {
+    color: #51698f;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+header section{
+    margin: 0;
+}
+
+#dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+#dashboard h2,
+#dashboard article {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+}
+
+#dashboard article p {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+}
+
+form {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: var(--radius);
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+legend {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input:not([type="checkbox"]),
+textarea,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--primary);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--primary);
+    border-color: var(--primary);
+}
+
+button {
+    background-color: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: var(--secondary);
+}
+
+#search-tasks form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#search-tasks form p {
+    margin: 0;
+}
+
+#tasks {
+    min-width: 0;
+}
+
+#tasks table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    display: block;
+    overflow-x: auto;
+    border-radius: var(--radius);
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+td button {
+    margin: 3px;
+}
+
+#categories {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+#categories h2 {
+    grid-column: 1 / -1;
+}
+
+#categories article {
+    background-color: var(--white);
+    padding: 20px;
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+#about {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+}
+
+footer {
+    background-color: #292744;
+    color: var(--white);
+    padding: 25px 5%;
+    text-align: center;
+}
+
+footer a {
+    color: #bdb9ff;
+}
+
+@media (min-width: 768px) {
+
+    #dashboard {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #add-task fieldset {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    #add-task legend {
+        grid-column: 1 / -1;
+    }
+
+    #search-tasks form {
+        flex-direction: row;
+        align-items: end;
+    }
+
+    #search-tasks form p {
+        flex: 1;
+    }
+}
+
+@media (min-width: 1024px) {
+
+    #categories {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    main {
+        width: 85%;
+    }
+
+    header {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+}
